@@ -1259,6 +1259,237 @@ textarea:focus-visible {
   color: var(--danger);
 }
 
+/* Welcome Screen (Clean Blue & White) */
+.welcome-screen {
+  min-height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  overflow-y: auto;
+  animation: fadeIn 0.28s ease;
+}
+
+.welcome-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #1e3a8a 0%, #1d4ed8 58%, #2563eb 100%);
+  color: #ffffff;
+  padding: max(38px, calc(env(safe-area-inset-top) + 22px)) 24px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-bottom-left-radius: 32px;
+  border-bottom-right-radius: 32px;
+  box-shadow: 0 12px 28px rgba(29, 78, 216, 0.2);
+}
+
+.welcome-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.welcome-orb-1 {
+  width: 220px;
+  height: 220px;
+  top: -80px;
+  right: -70px;
+}
+
+.welcome-orb-2 {
+  width: 170px;
+  height: 170px;
+  bottom: -60px;
+  left: -55px;
+}
+
+.welcome-badge {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 22px;
+}
+
+.welcome-logo-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  width: 100%;
+  max-width: 290px;
+}
+
+.welcome-logo-ring {
+  padding: 12px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.welcome-logo {
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  background: #ffffff;
+  color: #1d4ed8;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.22);
+}
+
+.welcome-mini-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.96);
+  color: #1e3a8a;
+  font-size: 0.7rem;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+}
+
+.welcome-mini-chip-left {
+  left: 4px;
+  top: 12px;
+}
+
+.welcome-mini-chip-right {
+  right: 4px;
+  bottom: 12px;
+}
+
+.welcome-title {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 10px;
+  font-size: 2.05rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.welcome-intro {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 310px;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 450;
+}
+
+.welcome-body {
+  flex: 1;
+  background: #ffffff;
+  padding: 26px 22px max(24px, calc(env(safe-area-inset-bottom) + 18px));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.welcome-features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.welcome-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 12px 13px;
+  border-radius: 16px;
+  background: #f8fbff;
+  border: 1px solid #dbeafe;
+}
+
+.welcome-feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid #bfdbfe;
+}
+
+.welcome-feature-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.welcome-feature-sub {
+  font-size: 0.81rem;
+  color: #475569;
+  margin-top: 2px;
+  line-height: 1.38;
+}
+
+.welcome-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+}
+
+.welcome-cta {
+  width: 100%;
+  min-height: 54px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  box-shadow: 0 10px 22px rgba(29, 78, 216, 0.28);
+  transition: transform 0.14s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.welcome-cta:hover {
+  background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+  box-shadow: 0 12px 26px rgba(29, 78, 216, 0.34);
+}
+
+.welcome-cta:active {
+  transform: scale(0.985);
+}
+
+.welcome-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
 /* Print Styles for Clean PDF Export */
 @media print {
   .app-outer {

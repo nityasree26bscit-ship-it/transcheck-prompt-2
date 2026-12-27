@@ -8,6 +8,7 @@ import { ChecklistDetailScreen } from './screens/ChecklistDetailScreen';
 import { GuideScreen } from './screens/GuideScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { MyDocsScreen } from './screens/MyDocsScreen';
+import { WelcomeScreen } from './screens/WelcomeScreen';
 import type { CategoryId, ChecklistTemplate, NavTab, TextScale, UserChecklist } from './types';
 import {
   createChecklistFromTemplate,
@@ -16,12 +17,15 @@ import {
 } from './utils/checklist';
 import {
   loadChecklists,
+  loadHasSeenWelcome,
   loadTextScale,
   saveChecklists,
+  saveHasSeenWelcome,
   saveTextScale,
 } from './utils/storage';
 
 export function App() {
+  const [showWelcome, setShowWelcome] = useState<boolean>(() => !loadHasSeenWelcome());
   const [activeTab, setActiveTab] = useState<NavTab>('home');
   const [browseCategory, setBrowseCategory] = useState<CategoryId>('all');
   const [autoFocusSearch, setAutoFocusSearch] = useState(false);
@@ -115,6 +119,18 @@ export function App() {
     setChecklists((prev) => prev.map((c) => (c.id === updated.id ? updated : c)));
   };
 
+  const handleGetStarted = () => {
+    saveHasSeenWelcome(true);
+    setShowWelcome(false);
+    setActiveTab('home');
+    setScrolled(false);
+  };
+
+  const handleOpenWelcome = () => {
+    setSelectedChecklistId(null);
+    setShowWelcome(true);
+  };
+
   const handleDeleteChecklist = (id: string) => {
     setChecklists((prev) => prev.filter((c) => c.id !== id));
     setSelectedChecklistId(null);
@@ -124,7 +140,9 @@ export function App() {
   return (
     <div className="app-outer">
       <div className="app-frame">
-        {selectedChecklist ? (
+        {showWelcome ? (
+          <WelcomeScreen onGetStarted={handleGetStarted} />
+        ) : selectedChecklist ? (
           <ChecklistDetailScreen
             checklist={selectedChecklist}
             onBack={() => setSelectedChecklistId(null)}
@@ -192,7 +210,11 @@ export function App() {
               )}
 
               {activeTab === 'guide' && (
-                <GuideScreen textScale={textScale} onChangeTextScale={setTextScale} />
+                <GuideScreen
+                  textScale={textScale}
+                  onChangeTextScale={setTextScale}
+                  onShowWelcome={handleOpenWelcome}
+                />
               )}
             </main>
 

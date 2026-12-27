@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Info, Search, Type, X } from 'lucide-react';
+import { ChevronDown, ChevronUp, Info, Search, Sparkles, Type, X } from 'lucide-react';
 import { useState } from 'react';
 import { GLOSSARY_TERMS, GUIDE_ARTICLES } from '../data/templates';
 import type { TextScale } from '../types';
@@ -6,9 +6,14 @@ import type { TextScale } from '../types';
 interface GuideScreenProps {
   textScale: TextScale;
   onChangeTextScale: (scale: TextScale) => void;
+  onShowWelcome: () => void;
 }
 
-export function GuideScreen({ textScale, onChangeTextScale }: GuideScreenProps) {
+export function GuideScreen({
+  textScale,
+  onChangeTextScale,
+  onShowWelcome,
+}: GuideScreenProps) {
   const [openId, setOpenId] = useState<string>(GUIDE_ARTICLES[0].id);
   const [glossaryQuery, setGlossaryQuery] = useState('');
 
@@ -170,6 +175,14 @@ export function GuideScreen({ textScale, onChangeTextScale }: GuideScreenProps) 
           final instructions directly with the receiving authority.
         </div>
       </div>
+
+      <button
+        type="button"
+        className="btn btn-secondary btn-full"
+        onClick={onShowWelcome}
+      >
+        <Sparkles size={16} color="#1D4ED8" /> View Welcome Screen
+      </button>
     </div>
   );
 }
